@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight quiz and read template</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bar" role="toolbar" aria-label="Mockup controls">
+  <strong>Quiz and read template</strong>
+  <div class="seg" role="group" aria-label="Screen">
+    <button id="bd" aria-pressed="true">Desktop</button>
+    <button id="bm" aria-pressed="false">Mobile</button>
+  </div>
+  <label class="chk"><input type="checkbox" id="showads" checked> Show ad slots</label>
+  <span class="slotcount" id="slotcount"></span>
+  <span class="hint">Orange pill = how many times that slot has refreshed.</span>
+</div>
+
+<div class="stage">
+<div class="frame" id="frame">
+
+  <header class="sitehead">
+    <div class="logo">Hindsight<span>.</span></div>
+    <nav class="nav"><span>Art &amp; Culture</span><span>Invention</span><span>Politics</span><span>Sports</span><span>World History</span></nav>
+    <div class="pts" id="pts">0 pts · streak 0</div>
+  </header>
+
+  <div class="stickytop"><div class="ad s320x50" data-slot="top-m" data-mode="q"><b>Sticky top · 320×50</b>refreshes every question</div></div>
+  <div class="slotwrap hd-d"><div class="ad s970x90" data-slot="lb" data-mode="q"><b>Header · 970×90 · in view as each question loads</b>refreshes every question</div></div>
+
+  <div class="grid">
+    <main class="main">
+      <section class="qcard" id="qcard" aria-live="polite"></section>
+
+      <!-- sits between the answer and the explanation area: the user scrolls past it to reach Next -->
+      <div class="ad resp" data-slot="incontent1" data-mode="q"><b>In-content · 728×90 desktop / 300×250 mobile</b>directly under the quiz, refreshes every question</div>
+
+      <section class="read" id="intro"></section>
+
+      <div class="ad s300x250 m-only" data-slot="video-m" data-mode="static" style="width:100%;max-width:340px;height:200px"><b>Outstream video · in the flow</b>plays here, nothing sits on top of it</div>
+
+      <section id="feedwrap" hidden>
+        <div class="feedhead"><h2>The stories behind your answers</h2><span class="hint" id="feedcount"></span></div>
+        <div id="feed" class="main"></div>
+      </section>
+
+      <div class="ad resp-big" data-slot="billboard" data-mode="timer"><b>Below the fold · 970×250 desktop / 300×250 mobile</b>refreshes every 30 s while in view</div>
+
+      <section class="read" id="related">
+        <div class="kicker">Keep going</div>
+        <h2>More disasters that shaped cities</h2>
+        <div class="chain" id="related-list"></div>
+      </section>
+    </main>
+
+    <aside class="rail" aria-label="Sidebar">
+      <div class="ad s300x250" data-slot="rhs1" data-mode="q"><b>Right rail 1 · 300×250</b>refreshes every question</div>
+      <div class="ad s300x169" data-slot="video-d" data-mode="static"><b>Outstream video · 300×169</b>sits in the rail, not behind the footer</div>
+      <div class="sticky"><div class="ad s300x600" data-slot="rhs2" data-mode="timer"><b>Right rail 2 · 300×600 · sticky</b>refreshes every 30 s while in view</div></div>
+    </aside>
+  </div>
+
+  <div class="slotwrap ft-d"><div class="ad s728x90" data-slot="foot" data-mode="timer"><b>Footer · 728×90</b>refreshes every 30 s</div></div>
+  <div class="sitefoot">Hindsight demo site. Layout mockup only: every slot is a placeholder and the content is sample text.</div>
+  <div class="stickybot"><div class="ad s320x50" data-slot="bot-m" data-mode="timer"><b>Sticky bottom · 320×50</b>slim, so it never covers the video</div></div>
+</div>
+</div>
+
+<div class="notes">
+  <h2>What this template changes</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Issue from the thread</th><th>What the mockup does</th></tr></thead>
+    <tbody>
+      <tr><td>Top ad does not refresh per question</td><td>Header (desktop) and sticky top (mobile) refresh on every "Next question". The page scrolls back to the question so that ad is in view as it loads.</td></tr>
+      <tr><td>Footer is always in view</td><td>Slim sticky 320×50 on mobile, refreshing on a timer, so the refresh can be faster or event-based.</td></tr>
+      <tr><td>Ad below the answers is only seen if the user scrolls past</td><td>It sits directly under the quiz card, and the page scrolls to the explanation and Next button below it, so the user passes it on the way.</td></tr>
+      <tr><td>Tall footer blocks the video</td><td>Video is an in-flow outstream unit (mobile) or sits in the rail (desktop). The footer is not stacked on top of it.</td></tr>
+      <tr><td>Too little to read or scroll</td><td>A 10-question quiz (the number is one list in content.js). Each answer unlocks a four-paragraph story under the quiz. Two paragraphs and a 300×250 show at once; "Continue reading" opens the rest with a second 300×250. There is another slot between stories. The page gets longer as the user plays.</td></tr>
+      <tr><td>Quiz ends, session ends</td><td>The end screen shows the score and three related quizzes in the same topic.</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Open questions for the real build</h2>
+  <ul>
+    <li>Refresh limits and timing per slot: what the demand partners and GAM allow. Not checked here.</li>
+    <li>Whether the email prompt moves to after the quiz. This mockup has no email gate.</li>
+    <li>Ad sizes shown are typical placeholders, not the sizes currently set up in Admos for these sites.</li>
+    <li>Question count: no published source found that gives a best number. 10 matches what the publisher runs today, so a test of 10 against 15 would be clean. Measure impressions per session and completion rate.</li>
+    <li>Whether "Continue reading" is clicked often enough to matter, and whether refreshing an ad on that click is allowed by each demand partner: not verified.</li>
+    <li>Story length: about 250 words here. Longer is an editorial cost.</li>
+  </ul>
+</div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
